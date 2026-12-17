@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電玩店闖關遊戲</title>
+  <link rel="stylesheet" href="./style.css" />
+  <!-- 載入專案內建的 p5.js -->
+  <script src="./lib/p5.min.js"></script>
+</head>
+<body>
+  <!-- 載入原本的闖關遊戲程式 -->
+  <script src="./sketch.js"></script>
+  <script>
+    // 確保遊戲 iframe 載入後立即取得鍵盤焦點
+    window.addEventListener('load', () => {
+      window.focus();
+    });
+
+    // 提供給 sketch.js 呼叫的過關通知函式
+    window.notifyTownCleared = function (score) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'game-cleared', score: score }, '*');
+      }
+    };
+  </script>
+</body>
+</html>
